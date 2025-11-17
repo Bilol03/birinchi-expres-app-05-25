@@ -1,5 +1,7 @@
 const express = require('express')
 const app = express()
+
+app.use(express.json())
 let users = [
 	{ id: 1, name: 'Javohir', age: 50 },
 	{ id: 2, name: 'Otkirbek', age: 60 },
@@ -33,6 +35,17 @@ app.get('/cars/:id', (req, res) => {
 
 app.get('/cars', (req, res) => {
     res.send(cars)
+})
+
+
+app.post('/users', (req, res) => {
+    let user = req.body
+    user.id = users[users.length - 1].id + 1
+    users.push(user)
+    res.send({
+        message: "Success",
+        users
+    })
 })
 
 app.listen(3000, () => console.log('this server is working on *3000'))
